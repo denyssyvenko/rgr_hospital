@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування відділення</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Редагування відділення</h1>
+
+        <div class="user-info">
+            <a href="/departments" class="btn-view" style="margin-right: 20px;">⬅ До Відділень</a>
+            <span>Вітаю, <b th:text="${username}">User</b>!</span>
+        </div>
+    </header>
+
+    <div class="admin-panel">
+        <form th:action="@{/department/{id}/edit(id=${department.id})}" method="post">
+            <input type="text" name="name" th:value="${department.name}" placeholder="Назва відділення" required>
+            <input type="number" name="bedsCount" min="0" th:value="${department.bedsCount}" placeholder="Кількість ліжок" required>
+            <button type="submit" class="btn-add">Зберегти зміни</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

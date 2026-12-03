@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування показників</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Редагування показників: <span th:text="${indicator.patient.lastName + ' ' + indicator.patient.firstName}">Хворий</span></h1>
+
+        <div class="user-info">
+            <a th:href="@{/patient/{id}/indicators(id=${indicator.patient.id})}" class="btn-view" style="margin-right: 20px;">⬅ До Показників</a>
+            <span>Вітаю, <b th:text="${username}">User</b>!</span>
+        </div>
+    </header>
+
+    <div class="admin-panel">
+        <form th:action="@{/indicator/{id}/edit(id=${indicator.id})}" method="post">
+            <input type="datetime-local" name="measuredAt"
+                   th:value="${#temporals.format(indicator.measuredAt, 'yyyy-MM-dd') + 'T' + #temporals.format(indicator.measuredAt, 'HH:mm')}" required>
+            <input type="number" name="temperature" step="0.1" min="30" max="45" th:value="${indicator.temperature}" placeholder="Температура" required>
+            <input type="text" name="pressure" pattern="\d{2,3}/\d{2,3}" th:value="${indicator.pressure}" placeholder="Тиск (120/80)" required>
+            <input type="number" name="pulse" min="20" max="250" th:value="${indicator.pulse}" placeholder="Пульс" required>
+            <button type="submit" class="btn-add">Зберегти зміни</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

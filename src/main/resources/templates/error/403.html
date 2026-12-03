@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>403 — Доступ заборонено</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+
+<div class="container error-page">
+    <h1>403 — Доступ заборонено</h1>
+    <p>У вас недостатньо прав для цієї дії. Додавати, редагувати та видаляти дані може лише адміністратор.</p>
+    <p th:if="${message}" class="error-message" th:text="${message}">Деталі помилки</p>
+    <p>
+        <a href="/" class="btn-view">⬅ На Головну</a>
+        
+    </p>
+</div>
+
+</body>
+</html>

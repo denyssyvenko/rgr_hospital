@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Показники</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Показники хворого: <span th:text="${patient.lastName + ' ' + patient.firstName}">Хворий</span></h1>
+
+        <div class="user-info">
+            <a th:href="@{/department/{id}/patients(id=${patient.department.id})}" class="btn-view" style="margin-right: 20px;">⬅ До Хворих</a>
+            <span>Вітаю, <b th:text="${username}">User</b>!</span>
+        </div>
+    </header>
+
+    <section>
+        <div th:if="${indicators.empty}">
+            <p>Для цього хворого поки немає показників.</p>
+        </div>
+
+        <table th:if="${!indicators.empty}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Дата і час</th>
+                <th>Температура, °C</th>
+                <th>Тиск</th>
+                <th>Пульс</th>
+                <th th:if="${#strings.contains(roles, 'ADMIN')}">Дії</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="indicator : ${indicators}">
+                <td th:text="${indicator.id}">1</td>
+                <td th:text="${#temporals.format(indicator.measuredAt, 'dd.MM.yyyy HH:mm')}">01.12.2026 08:00</td>
+                <td th:text="${indicator.temperature}">36.6</td>
+                <td th:text="${indicator.pressure}">120/80</td>
+                <td th:text="${indicator.pulse}">72</td>
+
+                <td th:if="${#strings.contains(roles, 'ADMIN')}">
+                    <a th:href="@{/indicator/{id}/edit(id=${indicator.id})}" class="btn-edit" style="margin-right: 10px;">Редагувати</a>
+                    <form th:action="@{/indicator/delete/{id}(id=${indicator.id})}"
+                          method="post" style="display:inline;">
+                        <button type="submit" style="background:red; color:white; border:none; cursor:pointer;">X</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div th:if="${#strings.contains(roles, 'ADMIN')}" class="admin-panel">
+        <h3>Додати показники</h3>
+
+        <form th:action="@{/indicator/add}" method="post">
+            <input type="hidden" name="patientId" th:value="${patient.id}">
+
+            <input type="datetime-local" name="measuredAt" required>
+            <input type="number" name="temperature" step="0.1" min="30" max="45" placeholder="Температура" required>
+            <input type="text" name="pressure" pattern="\d{2,3}/\d{2,3}" placeholder="Тиск (120/80)" required>
+            <input type="number" name="pulse" min="20" max="250" placeholder="Пульс" required>
+            <button type="submit" class="btn-add">Зберегти</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

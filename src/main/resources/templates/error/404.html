@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>404 — Не знайдено</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+
+<div class="container error-page">
+    <h1>404 — Не знайдено</h1>
+    <p>Сторінку або запис не знайдено.</p>
+    <p th:if="${message}" class="error-message" th:text="${message}">Деталі помилки</p>
+    <p>
+        <a href="/" class="btn-view">⬅ На Головну</a>
+        
+    </p>
+</div>
+
+</body>
+</html>

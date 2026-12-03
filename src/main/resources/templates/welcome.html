@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Лікарня</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Лікарня</h1>
+        <div class="user-info">
+            <th:block th:if="${username}">
+                <span>Вітаю, <b th:text="${username}">User</b>!</span>
+                <form th:action="@{/logout}" method="post" style="display:inline;">
+                    <button type="submit" class="logout-btn">Вийти</button>
+                </form>
+            </th:block>
+            <a th:unless="${username}" href="/login" class="btn-add">Увійти</a>
+        </div>
+    </header>
+
+    <section>
+        <h2>Ласкаво просимо!</h2>
+        <p>Інформаційна система лікарні: відділення, хворі та їхні показники
+            (температура, тиск, пульс).</p>
+        <ul>
+            <li><b>USER</b> — перегляд даних;</li>
+            <li><b>ADMIN</b> — перегляд, додавання, редагування та видалення даних.</li>
+        </ul>
+
+        <p th:if="${username}">
+            <a href="/departments" class="btn-view">Перейти до відділень ➡</a>
+        </p>
+        <p th:unless="${username}">Щоб переглянути дані, <a href="/login" class="btn-view">увійдіть у систему</a>.</p>
+    </section>
+</div>
+
+</body>
+</html>

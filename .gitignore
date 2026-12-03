@@ -1,0 +1,26 @@
+# --- Build output (Результати збірки) ---
+target/
+*.class
+
+# --- IntelliJ IDEA (Налаштування IDE) ---
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# --- Security (Безпека - НАЙВАЖЛИВІШЕ) ---
+.env
+*.log
+
+# --- macOS (Системні файли мака) ---
+.DS_Store
+
+# --- Eclipse / VS Code (На випадок, якщо хтось відкриє в іншій IDE) ---
+.classpath
+.project
+.settings/
+.vscode/
+
+# --- Інше ---
+HELP.md

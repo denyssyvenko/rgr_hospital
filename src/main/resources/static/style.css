@@ -1,0 +1,165 @@
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    color: #1f2d2b;
+    background-color: #e9f1ef;
+    margin: 0;
+    padding: 30px 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 24px 28px;
+    border-radius: 10px;
+    border-top: 5px solid #2a9d8f;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #d6e4e1;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 24px;
+    color: #264653;
+    margin: 0;
+}
+
+h2, h3 {
+    color: #264653;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e3ecea;
+    text-align: left;
+}
+
+th {
+    background-color: #2a9d8f;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f5f9f8;
+}
+
+tbody tr:hover {
+    background-color: #e4f2ef;
+}
+
+input, select {
+    padding: 6px 8px;
+    border: 1px solid #b9cfca;
+    border-radius: 5px;
+    font-size: 14px;
+    margin: 3px 4px 3px 0;
+}
+
+.logout-btn {
+    background-color: #e76f51;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.admin-panel {
+    margin-top: 24px;
+    padding: 16px;
+    background-color: #eef7f5;
+    border: 1px solid #cfe5e0;
+    border-radius: 8px;
+}
+
+.admin-panel h3 {
+    margin-top: 0;
+}
+
+.btn-view {
+    text-decoration: none;
+    color: #2a9d8f;
+    font-weight: bold;
+}
+
+.btn-view:hover {
+    text-decoration: underline;
+}
+
+.btn-add {
+    background-color: #2a9d8f;
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.btn-add:hover {
+    background-color: #21867a;
+}
+
+.error-page {
+    text-align: center;
+}
+
+.error-message {
+    color: #e76f51;
+}
+
+/* Кнопка "Редагувати" в таблицях */
+.btn-edit {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid #2a9d8f;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #2a9d8f;
+    text-decoration: none;
+}
+
+.btn-edit:hover {
+    background-color: #2a9d8f;
+    color: white;
+}
+
+/* Сторінка входу */
+.login-box {
+    max-width: 360px;
+    margin-top: 60px;
+}
+
+.login-box label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    color: #264653;
+}
+
+.login-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 10px;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 10px;
+    font-size: 15px;
+}

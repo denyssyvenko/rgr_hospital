@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Лікарня</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Лікарня: Відділення</h1>
+        <div class="user-info">
+            <a href="/" class="btn-view" style="margin-right: 20px;">⬅ На Головну</a>
+            <span>Вітаю, <b th:text="${username}">User</b>!</span>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="logout-btn">Вийти</button>
+            </form>
+        </div>
+    </header>
+
+    <section>
+        <h2>Список відділень</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Назва відділення</th>
+                <th>Кількість ліжок</th>
+                <th>Дії</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="department : ${departments}">
+                <td th:text="${department.id}">1</td>
+                <td th:text="${department.name}">Терапевтичне</td>
+                <td th:text="${department.bedsCount}">40</td>
+                <td>
+                    <a th:href="@{/department/{id}/patients(id=${department.id})}" class="btn-view">Хворі</a>
+                    <a th:if="${#strings.contains(roles, 'ADMIN')}"
+                       th:href="@{/department/{id}/edit(id=${department.id})}" class="btn-edit" style="margin-left: 10px;">Редагувати</a>
+
+                    <form th:if="${#strings.contains(roles, 'ADMIN')}"
+                          th:action="@{/department/delete/{id}(id=${department.id})}"
+                          method="post" style="display:inline; margin-left: 10px;">
+                        <button type="submit" style="background:red; color:white; border:none; cursor:pointer;">X</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div th:if="${#strings.contains(roles, 'ADMIN')}" class="admin-panel">
+        <h3>Панель Адміністратора</h3>
+
+        <form th:action="@{/department/add}" method="post">
+            <input type="text" name="name" placeholder="Назва відділення" required>
+            <input type="number" name="bedsCount" min="0" placeholder="Кількість ліжок" required>
+            <button type="submit" class="btn-add">Додати відділення</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

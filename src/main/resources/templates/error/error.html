@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Помилка</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+
+<div class="container error-page">
+    <h1 th:text="${status} + ' — Помилка'">Помилка</h1>
+    <p>Під час обробки запиту сталася помилка.</p>
+    <p th:if="${message}" class="error-message" th:text="${message}">Деталі помилки</p>
+    <p>
+        <a href="/" class="btn-view">⬅ На Головну</a>
+        
+    </p>
+</div>
+
+</body>
+</html>

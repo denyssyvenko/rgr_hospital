@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування хворого</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Редагування хворого</h1>
+
+        <div class="user-info">
+            <a th:href="@{/department/{id}/patients(id=${patient.department.id})}" class="btn-view" style="margin-right: 20px;">⬅ До Хворих</a>
+            <span>Вітаю, <b th:text="${username}">User</b>!</span>
+        </div>
+    </header>
+
+    <div class="admin-panel">
+        <form th:action="@{/patient/{id}/edit(id=${patient.id})}" method="post">
+            <input type="text" name="lastName" th:value="${patient.lastName}" placeholder="Прізвище" required>
+            <input type="text" name="firstName" th:value="${patient.firstName}" placeholder="Ім'я" required>
+            <input type="date" name="birthDate" th:value="${patient.birthDate}" required>
+            <select name="departmentId">
+                <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"
+                        th:selected="${d.id == patient.department.id}">Відділення</option>
+            </select>
+            <button type="submit" class="btn-add">Зберегти зміни</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

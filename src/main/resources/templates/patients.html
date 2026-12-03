@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Хворі</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Хворі відділення: <span th:text="${department.name}">Відділення</span></h1>
+
+        <div class="user-info">
+            <a href="/departments" class="btn-view" style="margin-right: 20px;">⬅ До Відділень</a>
+            <span>Вітаю, <b th:text="${username}">User</b>!</span>
+        </div>
+    </header>
+
+    <section>
+        <div th:if="${patients.empty}">
+            <p>У цьому відділенні поки немає хворих.</p>
+        </div>
+
+        <table th:if="${!patients.empty}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Прізвище</th>
+                <th>Ім'я</th>
+                <th>Дата народження</th>
+                <th>Дії</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="patient : ${patients}">
+                <td th:text="${patient.id}">1</td>
+                <td th:text="${patient.lastName}">Шевченко</td>
+                <td th:text="${patient.firstName}">Тарас</td>
+                <td th:text="${#temporals.format(patient.birthDate, 'dd.MM.yyyy')}">09.03.1814</td>
+                <td>
+                    <a th:href="@{/patient/{id}/indicators(id=${patient.id})}" class="btn-view">Показники</a>
+                    <a th:if="${#strings.contains(roles, 'ADMIN')}"
+                       th:href="@{/patient/{id}/edit(id=${patient.id})}" class="btn-edit" style="margin-left: 10px;">Редагувати</a>
+                    <form th:if="${#strings.contains(roles, 'ADMIN')}"
+                          th:action="@{/patient/delete/{id}(id=${patient.id})}"
+                          method="post" style="display:inline; margin-left: 10px;">
+                        <button type="submit" style="background:red; color:white; border:none; cursor:pointer;">X</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div th:if="${#strings.contains(roles, 'ADMIN')}" class="admin-panel">
+        <h3>Додати хворого</h3>
+
+        <form th:action="@{/patient/add}" method="post">
+            <input type="hidden" name="departmentId" th:value="${department.id}">
+
+            <input type="text" name="lastName" placeholder="Прізвище" required>
+            <input type="text" name="firstName" placeholder="Ім'я" required>
+            <input type="date" name="birthDate" required>
+            <button type="submit" class="btn-add">Зберегти</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

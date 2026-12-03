@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>401 — Потрібна авторизація</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+
+<div class="container error-page">
+    <h1>401 — Потрібна авторизація</h1>
+    <p>Щоб переглянути цю сторінку, потрібно увійти в систему.</p>
+    <p th:if="${message}" class="error-message" th:text="${message}">Деталі помилки</p>
+    <p>
+        <a href="/" class="btn-view">⬅ На Головну</a>
+        <a href="/login" class="btn-view" style="margin-left: 20px;">Увійти</a>
+    </p>
+</div>
+
+</body>
+</html>
